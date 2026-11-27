@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff5f7">
+  <meta name="description" content="Ajude a Brenda a dar banho, secar, tosar e enfeitar o cachorrinho da Bebê Pet Shop. Um minijogo DigitalPet criado por João Vitor.">
+  <title>Um Dia na Bebê Pet Shop | DigitalPet</title>
+  <link rel="stylesheet" href="jogo.css">
+  <script src="pets.js" defer></script>
+  <script src="silhuetas.js" defer></script>
+  <script src="jogo.js" defer></script>
+  <script src="ferramentas.js" defer></script>
+  <script src="dia.js" defer></script>
+</head>
+<body>
+  <!-- Desenhos dos acessórios. Cada um é reaproveitado no botão de escolha e sobre o cachorrinho. -->
+  <svg class="sr" aria-hidden="true" focusable="false">
+    <symbol id="forma-laco" viewBox="0 0 100 70">
+      <g fill="var(--cor)" stroke="var(--contorno)" stroke-width="3" stroke-linejoin="round">
+        <path d="M45 38 L28 66 L37 63 L43 69 L53 40 Z M55 38 L72 66 L63 63 L57 69 L47 40 Z"/>
+        <path d="M46 30 C34 12 8 0 5 12 C1 24 2 42 8 50 C15 58 36 46 46 38 Z"/>
+        <path d="M54 30 C66 12 92 0 95 12 C99 24 98 42 92 50 C85 58 64 46 54 38 Z"/>
+        <rect x="40" y="24" width="20" height="21" rx="8"/>
+      </g>
+      <path d="M13 17 C22 16 31 23 40 31 M87 17 C78 16 69 23 60 31" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="forma-gravata" viewBox="0 0 100 70">
+      <g fill="var(--cor)" stroke="var(--contorno)" stroke-width="3" stroke-linejoin="round">
+        <path d="M44 28 L9 10 Q3 8 3 15 L3 55 Q3 62 9 60 L44 42 Z"/>
+        <path d="M56 28 L91 10 Q97 8 97 15 L97 55 Q97 62 91 60 L56 42 Z"/>
+        <rect x="39" y="23" width="22" height="24" rx="7"/>
+      </g>
+      <g fill="#fff">
+        <circle cx="14" cy="23" r="3.5"/><circle cx="27" cy="34" r="3.5"/><circle cx="13" cy="47" r="3.5"/>
+        <circle cx="86" cy="23" r="3.5"/><circle cx="73" cy="34" r="3.5"/><circle cx="87" cy="47" r="3.5"/>
+      </g>
+    </symbol>
+    <!-- Camadas de sujeira usadas no banho dos pets que têm somente o PNG limpo. -->
+    <symbol id="sujeira-lama" viewBox="0 0 100 100">
+      <path fill="#8a5429" fill-opacity=".92" d="M30 24 C42 12 54 28 66 22 C82 16 90 36 80 46 C94 58 82 78 66 72 C58 90 38 86 36 72 C18 78 8 60 22 50 C10 38 18 24 30 24 Z"/>
+      <g fill="#6d3d18"><circle cx="45" cy="45" r="11"/><circle cx="64" cy="55" r="7"/><circle cx="35" cy="62" r="5"/>
+        <circle cx="12" cy="20" r="5"/><circle cx="88" cy="22" r="4"/><circle cx="88" cy="82" r="6"/><circle cx="16" cy="84" r="3.5"/></g>
+    </symbol>
+    <symbol id="sujeira-patinha" viewBox="0 0 100 100">
+      <g fill="#7a4620" stroke="#f3d9bd" stroke-width="3">
+        <path d="M50 45 C68 45 82 66 76 78 C70 90 60 80 50 80 C40 80 30 90 24 78 C18 66 32 45 50 45 Z"/>
+        <ellipse cx="18" cy="46" rx="10" ry="13" transform="rotate(-25 18 46)"/>
+        <ellipse cx="37" cy="24" rx="10" ry="14" transform="rotate(-8 37 24)"/>
+        <ellipse cx="63" cy="24" rx="10" ry="14" transform="rotate(8 63 24)"/>
+        <ellipse cx="82" cy="46" rx="10" ry="13" transform="rotate(25 82 46)"/>
+      </g>
+    </symbol>
+    <symbol id="sujeira-folha" viewBox="0 0 100 100">
+      <path fill="#6f9a2f" stroke="#2f4d12" stroke-width="4" d="M16 82 C8 42 40 12 90 14 C92 58 62 90 16 82 Z"/>
+      <path fill="none" stroke="#d9efab" stroke-width="4" stroke-linecap="round" d="M10 90 C30 66 52 48 74 30 M36 63 L34 44 M52 49 L70 52"/>
+    </symbol>
+  </svg>
+
+  <header class="cabecalho">
+    <div class="marca" aria-label="DigitalPet">
+      <span aria-hidden="true" class="pata"><i></i><i></i><i></i><i></i><b></b></span>
+      <span>Digital<strong>Pet</strong></span>
+    </div>
+    <button class="som" type="button" id="som" aria-pressed="false">Som desligado</button>
+  </header>
+
+  <!-- Placar do dia: aparece somente no balcão, no atendimento e na entrega. -->
+  <div class="placar" id="placar" hidden>
+    <strong id="placar-cliente">Cliente 1 de 3</strong>
+    <span class="cofre"><i class="moeda" aria-hidden="true"></i><b id="placar-moedas">0</b> moedas<span id="placar-meta" hidden></span></span>
+  </div>
+
+  <main>
+    <section id="inicio"class="grade" aria-labelledby="titulo">
+      <div class="vitrine">
+        <img class="loja" src="assets/loja.png" alt="Interior rosa da Bebê Pet Shop, com banheira, balcão e mesa de tosa">
+      </div>
+      <div class="painel boas-vindas">
+        <h1 id="titulo">Um dia na<br><em>Bebê Pet Shop</em></h1>
+        <div class="fala">
+          <span class="retrato"><img src="assets/brenda.png" alt=""></span>
+          <div><strong>Oi! Eu sou a Brenda!</strong>
+            <p>Três clientes vêm hoje. Vamos abrir a loja?</p>
+          </div>
+        </div>
+        <button class="principal grande" type="button" id="abrir-loja">Abrir a pet shop <span aria-hidden="true">🐾</span></button>
+        <button class="secundario grande" type="button" id="comecar">Partida livre: escolher cachorrinho</button>
+      </div>
+    </section>
+
+    <section id="balcao" class="grade" aria-labelledby="titulo-balcao" hidden>
+      <div class="cena-loja no-balcao">
+        <img class="loja" src="assets/loja.png" alt="Balcão da Bebê Pet Shop">
+        <img class="brenda-cena" src="assets/brenda-recorte.png" alt="Brenda recebendo o cliente">
+        <div class="palco-pet" id="balcao-pet"></div>
+        <p class="balao" id="balcao-fala"></p>
+      </div>
+      <div class="painel ficha">
+        <p class="fala-cliente" id="cliente-fala"></p>
+        <div class="cartao">
+          <h2 id="titulo-balcao" tabindex="-1">Ficha de <span id="ficha-pet"></span></h2>
+          <p id="ficha-raca"></p>
+          <h3>Serviços</h3>
+          <ul class="servicos" id="ficha-servicos"></ul>
+          <h3>Acessório</h3>
+          <p class="pedido-acessorio" id="ficha-acessorio"></p>
+        </div>
+        <button class="principal grande" type="button" id="atender">Começar atendimento</button>
+        <button class="voltar sair-do-dia" type="button">Sair do dia</button>
+      </div>
+    </section>
+
+    <section id="entrega" class="grade" aria-labelledby="titulo-entrega" hidden>
+      <div class="cena-loja">
+        <img class="loja" src="assets/loja.png" alt="Balcão da Bebê Pet Shop">
+        <img class="brenda-cena" src="assets/brenda-recorte.png" alt="Brenda entregando o pet">
+        <div class="palco-pet" id="entrega-pet"></div>
+        <p class="balao" id="entrega-fala"></p>
+      </div>
+      <div class="painel ficha">
+        <h2 id="titulo-entrega" tabindex="-1">Pedido completo!</h2>
+        <p class="fala-cliente" id="entrega-cliente"></p>
+        <ul class="conferencia" id="entrega-itens"></ul>
+        <p class="ganho"><i class="moeda" aria-hidden="true"></i><strong id="entrega-moedas"></strong></p>
+        <button class="principal grande" type="button" id="proximo-cliente">Chamar próximo cliente</button>
+        <button class="voltar sair-do-dia" type="button">Sair do dia</button>
+      </div>
+    </section>
+
+    <section id="fim-dia" class="painel fim-dia" aria-labelledby="titulo-fim" hidden>
+      <img class="brenda-fim" src="assets/brenda-recorte.png" alt="Brenda comemorando o fim do expediente">
+      <div class="balanco">
+        <h2 id="titulo-fim" tabindex="-1">Fim do dia!</h2>
+        <p>Que dia gostoso na Bebê Pet Shop!</p>
+        <dl class="numeros">
+          <div><dt>Clientes atendidos</dt><dd id="fim-clientes">0</dd></div>
+          <div><dt>Pedidos completos</dt><dd id="fim-completos">0</dd></div>
+          <div><dt>Total de moedas</dt><dd><i class="moeda" aria-hidden="true"></i><span id="fim-moedas">0</span></dd></div>
+        </dl>
+        <p class="resultado-meta" id="fim-meta" hidden></p>
+        <ul class="conferencia" id="fim-lista"></ul>
+        <!-- No fim do Dia 1: "Começar Dia 2". No fim do Dia 2: "Repetir Dia 2". O texto vem de dia.js. -->
+        <button class="principal grande" type="button" id="dia-2">Começar Dia 2</button>
+        <button class="secundario grande" type="button" id="outro-dia">Repetir Dia 1</button>
+        <button class="voltar sair-do-dia" type="button">Voltar ao início</button>
+      </div>
+    </section>
+
+    <section id="selecao" class="painel selecao" aria-labelledby="titulo-selecao" hidden>
+      <h2 id="titulo-selecao" tabindex="-1">Escolha seu cachorrinho</h2>
+      <div class="lista-pets" id="lista-pets"></div>
+      <button class="voltar" id="voltar-selecao" type="button">Voltar ao início</button>
+    </section>
+
+    <section id="banho" class="grade" aria-labelledby="titulo-banho" hidden>
+      <div class="painel painel-banho">
+        <div class="medidor">
+          <h2 id="titulo-banho" tabindex="-1">Hora do banho</h2>
+          <output id="percentual" aria-hidden="true">0%</output>
+          <progress id="progresso" max="7" value="0" aria-label="Progresso do banho"></progress>
+          <ul class="pedido-cena" id="pedido-cena" aria-label="Pedido do cliente" hidden></ul>
+        </div>
+        <div class="area" id="area" aria-label="Cachorrinho na área de banho">
+          <div class="cachorro" id="cachorro">
+            <img id="foto" src="assets/cachorrinho.png" alt="Shih Tzu" draggable="false">
+            <img id="limpo" src="assets/cachorrinho-limpo.png" alt="" draggable="false" hidden>
+            <div id="sujeiras" aria-hidden="true"></div>
+            <div id="remendos" aria-hidden="true"></div>
+            <div id="molhado" aria-hidden="true"></div>
+            <div id="manchas"></div>
+            <div id="efeitos" aria-hidden="true"></div>
+            <span id="enfeite" class="enfeite" aria-hidden="true" hidden><svg viewBox="0 0 100 70"><use href="#forma-laco"/></svg></span>
+          </div>
+          <span id="alcance" class="alcance" aria-hidden="true" hidden></span>
+          <span id="jato" class="jato" aria-hidden="true" hidden></span>
+          <span id="esponja" class="esponja" aria-hidden="true" hidden></span>
+        </div>
+        <!-- Suporte de ferramentas do banho e da secagem. A lógica está em ferramentas.js. -->
+        <div class="suporte" id="suporte" role="group" aria-label="Suporte de ferramentas" hidden>
+          <p class="instrucao" id="instrucao"><strong id="instrucao-texto">Esfregue com a esponja</strong> <span id="instrucao-passo">Pegue a esponja no suporte.</span></p>
+          <button type="button" class="pegar" data-ferramenta="esponja" aria-pressed="false"><i class="icone icone-esponja" aria-hidden="true"></i>Esponja</button>
+          <button type="button" class="pegar" data-ferramenta="chuveiro" aria-pressed="false" disabled><img class="icone-foto" src="assets/chuveirinho.png" alt="" draggable="false">Chuveirinho</button>
+          <button type="button" class="pegar" data-ferramenta="secador" aria-pressed="false"><i class="icone icone-secador" aria-hidden="true"></i>Secador</button>
+        </div>
+        <div class="opcoes" id="opcoes" role="group" aria-label="Acessórios" hidden>
+          <button type="button" class="opcao" data-acessorio="laco-rosa" aria-pressed="false">
+            <svg viewBox="0 0 100 70" aria-hidden="true"><use href="#forma-laco"/></svg>
+            <span>Laço rosa</span>
+          </button>
+          <button type="button" class="opcao" data-acessorio="laco-azul" aria-pressed="false">
+            <svg viewBox="0 0 100 70" aria-hidden="true"><use href="#forma-laco"/></svg>
+            <span>Laço azul</span>
+          </button>
+          <button type="button" class="opcao" data-acessorio="gravata-amarela" aria-pressed="false">
+            <svg viewBox="0 0 100 70" aria-hidden="true"><use href="#forma-gravata"/></svg>
+            <span>Gravata amarela</span>
+          </button>
+        </div>
+      </div>
+      <div class="painel instrucoes">
+        <div class="fala">
+          <span class="retrato"><img src="assets/brenda.png" alt=""></span>
+          <div>
+            <strong>Brenda</strong>
+            <p id="fala-banho">Capricha nesse banho!</p>
+          </div>
+        </div>
+        <p id="dica">Pegue a esponja no suporte.</p>
+        <ul class="resumo" id="resumo" hidden>
+          <li>Cachorrinho: <strong id="resumo-pet"></strong></li>
+          <li>Banho concluído</li>
+          <li>Secagem concluída</li>
+          <li>Tosa concluída</li>
+          <li>Acessório: <strong id="resumo-acessorio"></strong></li>
+        </ul>
+        <p class="sr" id="estado" role="status"></p>
+        <button class="principal" id="secar" type="button" hidden>Secar o cachorrinho</button>
+        <button class="principal" id="tosar" type="button" hidden>Começar a tosa</button>
+        <button class="principal" id="escolher" type="button" hidden>Escolher acessório</button>
+        <button class="principal" id="finalizar" type="button" hidden disabled>Finalizar</button>
+        <button class="principal" id="entregar" type="button" hidden>Entregar o pet</button>
+        <button class="principal" id="repetir" type="button" hidden>Jogar novamente</button>
+        <button class="voltar" id="trocar" type="button" hidden>Escolher outro cachorrinho</button>
+        <button class="voltar" id="voltar" type="button">Voltar ao início</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Um jogo <strong>DigitalPet</strong></span>
+    <span>Criado por <strong>João Vitor</strong></span>
+  </footer>
+</body>
+</html>

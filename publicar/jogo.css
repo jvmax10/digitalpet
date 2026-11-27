@@ -1,0 +1,535 @@
+:root {
+  color-scheme: light;
+  --fundo: #fff5f7;
+  --rosa: #b91b58;
+  --texto: #421b31;
+  --leve: #754459;
+  --borda: #f1cddc;
+  --navy: #142c48;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--texto);
+  background: radial-gradient(ellipse at 18% 10%, #ffe2ed, transparent 55%), var(--fundo);
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+button { cursor: pointer; font: inherit; }
+button:focus-visible { outline: 3px solid #7737b1; outline-offset: 4px; }
+.cabecalho, main, footer { width: min(1192px, calc(100% - 48px)); margin-inline: auto; }
+.cabecalho { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 23px; }
+.marca { display: flex; align-items: center; gap: 8px; color: var(--navy); font-size: 1.5rem; letter-spacing: -.065em; font-weight: 900; }
+.marca strong { color: #b44e00; }
+.pata { display: inline-block; position: relative; width: 30px; height: 29px; transform: rotate(-12deg); }
+.pata i, .pata b { position: absolute; display: block; background: #f78b1d; border-radius: 48%; }
+.pata i { width: 7px; height: 9px; }
+.pata i:nth-child(1) { left: 0; top: 10px; transform: rotate(-22deg); }
+.pata i:nth-child(2) { left: 6px; top: 2px; }
+.pata i:nth-child(3) { left: 15px; top: 1px; }
+.pata i:nth-child(4) { left: 23px; top: 7px; transform: rotate(20deg); }
+.pata b { width: 19px; height: 14px; left: 6px; top: 13px; border-radius: 55% 55% 42% 42%; }
+.som, .voltar {
+  min-height: 44px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  color: var(--rosa);
+  background: #fffafc;
+  font-weight: 700;
+  padding: 8px 16px;
+  font-size: .875rem;
+}
+main { flex: 1; display: grid; align-items: center; padding-block: 24px; }
+.grade { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 18px; }
+.vitrine, .painel { border: 1px solid var(--borda); border-radius: 28px; overflow: hidden; box-shadow: 0 14px 38px #8f305c13; }
+.vitrine { position: relative; min-height: 420px; background: #ffd6e4; }
+.loja { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 49% 50%; }
+.painel { background: #fffbfc; }
+.boas-vindas, .instrucoes { padding: clamp(20px, 3.5vw, 42px); display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+h1, h2, p { margin: 0; }
+h1 { font-family: Georgia, serif; font-size: clamp(2.2rem, 4.5vw, 4.4rem); font-weight: 700; line-height: .99; letter-spacing: -.065em; }
+h1 em { color: var(--rosa); font-weight: inherit; }
+.fala { display: flex; align-items: center; gap: 13px; }
+.fala strong { display: block; margin-bottom: 4px; }
+.fala p, #dica { color: var(--leve); }
+.retrato { width: 62px; height: 62px; border-radius: 50%; border: 2px solid #f2c8d9; object-fit: cover; object-position: 50% 7%; flex-shrink: 0; }
+.principal {
+  align-self: flex-start;
+  min-height: 50px;
+  color: #fff;
+  background: var(--rosa);
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 22px;
+  font-weight: 800;
+  box-shadow: 0 6px 0 #84113d;
+  margin-bottom: 6px;
+}
+.principal:hover { background: #a2144b; }
+.principal:active { transform: translateY(3px); box-shadow: 0 3px 0 #84113d; }
+.principal span { margin-left: 4px; }
+.voltar { align-self: flex-start; }
+.medidor { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px 20px; padding: 16px 22px; }
+.medidor h2 { font: 700 clamp(1.45rem, 3vw, 2.1rem)/1.15 Georgia, serif; }
+.medidor output { color: var(--rosa); font-weight: 850; font-variant-numeric: tabular-nums; }
+progress { grid-column: 1 / -1; width: 100%; height: 10px; accent-color: var(--rosa); appearance: none; border: 0; border-radius: 999px; background: #f9deea; }
+progress::-webkit-progress-bar { background: #f9deea; border-radius: 999px; }
+progress::-webkit-progress-value { background: var(--rosa); border-radius: 999px; transition: width .2s; }
+progress::-moz-progress-bar { background: var(--rosa); border-radius: 999px; }
+.area {
+  height: clamp(270px, 49vh, 510px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at center, #fff 35%, #fff1f7 100%);
+  border-top: 1px solid var(--borda);
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.area:active { cursor: grabbing; }
+.cachorro { position: relative; height: 100%; max-width: 100%; aspect-ratio: var(--proporcao, 1.0942); }
+.cachorro img { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: multiply; pointer-events: none; }
+#limpo { object-fit: contain; animation: revelar .35s ease-out; }
+#manchas, #efeitos { position: absolute; inset: 0; pointer-events: none; }
+.esponja {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 38px;
+  height: 27px;
+  pointer-events: none;
+  background: radial-gradient(circle, #e39a28 18%, transparent 22%) 0 0 / 8px 8px, #ffdc65;
+  border: 1px solid #d3a037;
+  border-bottom: 5px solid #eea43a;
+  border-radius: 9px;
+  rotate: -17deg;
+  margin: 9px 0 0 10px;
+  z-index: 2;
+}
+@keyframes revelar { from { opacity: 0; } to { opacity: 1; } }
+footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 7px 16px; padding-block: 18px; color: var(--leve); font-size: .875rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 720px) {
+  .cabecalho, main, footer { width: calc(100% - 24px); }
+  .cabecalho { padding-block: 11px; }
+  main { align-items: start; padding-block: 9px; }
+  .grade { grid-template-columns: 1fr; gap: 10px; }
+  .vitrine { min-height: 0; aspect-ratio: 2.05; }
+  .vitrine, .painel { border-radius: 19px; }
+  .boas-vindas, .instrucoes { gap: 14px; padding: 16px; }
+  .retrato { width: 48px; height: 48px; }
+  .area { height: min(44vh, 82vw); min-height: 230px; }
+  .cachorro { width: min(100%, calc(100% - 6px)); height: auto; max-height: 100%; max-width: min(100%, 44vh); }
+  .medidor { padding: 12px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+.retrato { display: block; position: relative; overflow: hidden; }
+.retrato img { position: absolute; width: 260%; max-width: none; left: 50%; top: -20%; translate: -50% 0; }
+.area { container-type: size; }
+.cachorro { width: min(100cqw, calc(100cqh * var(--proporcao, 1.0942))); height: auto; max-width: none; max-height: none; }
+/* PNGs transparentes não precisam da mistura que esconde o fundo branco do Shih Tzu. */
+.cachorro.transparente img { mix-blend-mode: normal; }
+#remendos { position: absolute; inset: 0; pointer-events: none; }
+#remendos img { mix-blend-mode: normal; }
+
+/* Secador (desenho da ferramenta) */
+.esponja.secador {
+  width: 40px;
+  height: 28px;
+  background: var(--rosa);
+  border: 2px solid #fff;
+  border-radius: 50% 40% 40% 50%;
+  rotate: 0deg;
+  box-shadow: 0 3px 8px #421b3140;
+}
+.esponja.secador::before, .esponja.secador::after { content: ""; position: absolute; background: #84113d; }
+/* bocal e cabo */
+.esponja.secador::before { width: 11px; height: 16px; left: -11px; top: 4px; border-radius: 3px; }
+.esponja.secador::after { width: 11px; height: 22px; right: 5px; top: 21px; border-radius: 3px 3px 7px 7px; rotate: -14deg; }
+
+/* Tosa: tufos, pelinhos aparados e máquina */
+.tufo {
+  position: absolute;
+  translate: -50% -50%;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 2px dashed #6b3fa0;
+  border-radius: 50%;
+  background: #ffffff26;
+  box-shadow: 0 0 0 2px #fff9;
+  pointer-events: auto;
+  cursor: grab;
+}
+.tufo:hover { background: #ffffff80; }
+/* A sombra fica no ::before e o recorte das pontas no ::after, para o recorte não apagar a sombra. */
+.tufo::before { content: ""; position: absolute; inset: 3px; rotate: var(--giro); filter: drop-shadow(0 2px 2px #4a2a1499); }
+.tufo::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  rotate: var(--giro);
+  background:
+    repeating-linear-gradient(100deg, transparent 0 4px, #6b3c1866 4px 5px),
+    linear-gradient(to top, var(--pelo) 55%, var(--ponta));
+  clip-path: polygon(12% 92%, 4% 55%, 20% 62%, 14% 20%, 36% 46%, 42% 2%, 55% 40%, 74% 6%, 72% 50%, 96% 28%, 84% 64%, 98% 66%, 80% 94%, 48% 100%);
+}
+.pelinhos {
+  position: absolute;
+  translate: -50% -50%;
+  background:
+    repeating-linear-gradient(70deg, transparent 0 6px, var(--pelo) 6px 9px),
+    repeating-linear-gradient(-55deg, transparent 0 9px, #a86c38 9px 10px);
+  clip-path: polygon(10% 20%, 45% 5%, 55% 38%, 92% 22%, 78% 60%, 95% 88%, 52% 72%, 30% 96%, 28% 60%, 4% 58%);
+  animation: cair .7s ease-in both;
+}
+@keyframes cair {
+  0% { opacity: 1; transform: translateY(0) rotate(0); }
+  100% { opacity: 0; transform: translateY(90%) rotate(35deg); }
+}
+.esponja.maquina {
+  width: 26px;
+  height: 42px;
+  background: linear-gradient(to right, #d62a6c, var(--rosa) 55%, #84113d);
+  border: 2px solid #fff;
+  border-radius: 6px 6px 12px 12px;
+  rotate: -28deg;
+  box-shadow: 0 3px 8px #421b3140;
+}
+.esponja.maquina::before, .esponja.maquina::after { content: ""; position: absolute; }
+/* Acessórios: cores, posição sobre o pet, botões de escolha e tela final */
+[data-tipo="laco-rosa"], [data-acessorio="laco-rosa"] { --cor: #ff4f9a; --contorno: #8f0d47; }
+[data-tipo="laco-azul"], [data-acessorio="laco-azul"] { --cor: #2f95e8; --contorno: #0d4a85; }
+[data-tipo="gravata-amarela"], [data-acessorio="gravata-amarela"] { --cor: #ffcc24; --contorno: #8a5a00; }
+/* A posição de cada acessório muda por pet e vem da ficha em pets.js. */
+.enfeite { position: absolute; translate: -50% -50%; pointer-events: none; animation: revelar .25s ease-out; filter: drop-shadow(0 3px 3px #421b3166); }
+.enfeite svg { display: block; width: 100%; height: auto; aspect-ratio: 10 / 7; }
+.opcoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px; border-top: 1px solid var(--borda); }
+.opcao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 76px;
+  padding: 8px 4px;
+  border: 3px solid var(--borda);
+  border-radius: 16px;
+  color: var(--texto);
+  background: #fff;
+  font-size: .85rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.opcao svg { width: 52px; height: 36px; }
+.opcao[aria-pressed="true"] { border-color: var(--rosa); background: #ffe8f1; }
+/* O sinal ✓ marca a escolha sem depender só da cor. */
+.opcao[aria-pressed="true"] span::before { content: "✓ "; }
+.opcoes button:focus-visible { outline-offset: 1px; }
+.principal:disabled { background: #8d6b79; box-shadow: 0 6px 0 #6b4e5b; cursor: not-allowed; }
+.resumo { margin: 0; padding: 0; list-style: none; color: var(--leve); }
+.resumo li::before { content: "✓ "; color: #1d7a43; font-weight: 900; }
+#banho:not([data-tela="etapa"]) .area { cursor: default; }
+#banho[data-tela="final"] #fala-banho { color: var(--rosa); font: 700 1.2rem/1.35 Georgia, serif; }
+/* Em telas baixas, a cena encolhe para o pet e as opções aparecerem juntos. */
+@media (max-height: 480px) {
+  #banho[data-tela="acessorios"] .area { height: 200px; min-height: 0; }
+}
+
+/* Camadas de sujeira dos pets com PNG limpo */
+#sujeiras { position: absolute; inset: 0; pointer-events: none; }
+.sujeira { position: absolute; translate: -50% -50%; transition: opacity .5s ease, scale .5s ease; }
+.sujeira svg { display: block; width: 100%; height: 100%; }
+.sujeira.saiu { opacity: 0; scale: .6; }
+
+/* A cena acompanha a altura da coluna ao lado, sem deixar faixa vazia embaixo do pet. */
+.painel-banho { display: flex; flex-direction: column; }
+.painel-banho .area { flex: 1 0 auto; }
+
+/* ===== Dia na loja ===== */
+.grande { align-self: stretch; min-height: 58px; font-size: 1.12rem; }
+.secundario {
+  padding: 10px 20px;
+  border: 3px solid var(--rosa);
+  border-radius: 999px;
+  color: var(--rosa);
+  background: #fff;
+  font-weight: 800;
+}
+.secundario:hover { background: #fff0f6; }
+.instrucoes .principal { min-height: 56px; padding-inline: 30px; font-size: 1.08rem; }
+/* Todo botão afunda um pouco ao ser apertado. */
+.secundario:active, .voltar:active, .opcao:active, .opcao-pet:active { translate: 0 2px; }
+
+.placar {
+  width: min(1192px, calc(100% - 48px));
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  color: #fff;
+  background: var(--rosa);
+}
+.cofre { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 0 6px; }
+/* Em telas estreitas, a meta do Dia 2 desce inteira, sem quebrar no meio. */
+#placar-cliente, #placar-meta { white-space: nowrap; }
+.moeda {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border: 3px solid #b97800;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff6bd, #ffc928 60%, #f0a500);
+}
+
+/* Cenário do balcão e da entrega: arte da loja, Brenda e o pet do cliente */
+.cena-loja { position: relative; min-height: 440px; overflow: hidden; border: 4px solid #fff; border-radius: 24px; box-shadow: 0 0 0 3px var(--rosa), 0 14px 38px #8f305c22; background: #ffd6e4; }
+.cena-loja .loja { object-position: 22% 100%; }
+.brenda-cena { position: absolute; left: 5%; bottom: 2%; height: 78%; filter: drop-shadow(0 6px 6px #5b1d3a55); animation: chegar .45s ease-out; }
+.palco-pet { position: absolute; right: 3%; bottom: 3%; width: min(56%, 330px); }
+.figura { position: relative; z-index: 0; width: 100%; aspect-ratio: var(--proporcao, 1); animation: pular .6s ease-out; }
+/* Brilho claro atrás do pet, para destacá-lo do cenário. */
+.figura::before { content: ""; position: absolute; inset: -4%; z-index: -1; border-radius: 50%; background: radial-gradient(closest-side, #fffd 55%, #fff0 100%); }
+.figura > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.balao {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  max-width: 38%;
+  padding: 10px 14px;
+  border: 3px solid var(--rosa);
+  border-radius: 18px 18px 18px 4px;
+  background: #fff;
+  font-weight: 800;
+  line-height: 1.25;
+}
+@keyframes chegar { from { opacity: 0; translate: -18px 0; } to { opacity: 1; translate: 0 0; } }
+@keyframes pular { 0% { opacity: 0; scale: .85; } 60% { opacity: 1; scale: 1.05; } 100% { scale: 1; } }
+
+.ficha { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: clamp(16px, 2.6vw, 30px); }
+.ficha h2, .balanco h2 { font: 700 clamp(1.4rem, 2.6vw, 1.9rem)/1.15 Georgia, serif; }
+.ficha h3 { margin: 10px 0 5px; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--leve); }
+.ficha .voltar, .balanco .voltar { align-self: center; }
+.fala-cliente { font-weight: 700; color: var(--rosa); }
+.cartao { padding: 14px 16px; border: 3px dashed #e59ab8; border-radius: 18px; background: #fff; }
+.servicos { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.servico { padding: 7px 14px; border-radius: 999px; font-weight: 800; background: #e3f4ff; border: 2px solid #1769a0; }
+.servico-secagem { background: #fff0d9; border-color: #a85d00; }
+.servico-tosa { background: #f0e6fb; border-color: #6b3fa0; }
+.pedido-acessorio { display: flex; align-items: center; gap: 10px; }
+.desenho svg { display: block; width: 56px; height: 40px; }
+
+/* Lembrete do pedido durante o atendimento */
+.pedido-cena { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; padding: 0; list-style: none; font-size: .8rem; font-weight: 700; }
+.pedido-cena li { padding: 2px 9px; border: 2px solid var(--borda); border-radius: 999px; background: #fff; }
+.pedido-cena .dono { padding-inline: 0; border: 0; background: none; }
+.pedido-cena .agora { border-color: var(--rosa); background: #ffe8f1; }
+.pedido-cena .agora::before { content: "▶ "; }
+.pedido-cena .feito { border-color: #1d7a43; background: #e7f7ec; }
+.pedido-cena .feito::before { content: "✓ "; }
+.pedido-cena .nenhum { color: var(--leve); border-style: dashed; }
+#banho .enfeite:not([hidden]) { animation: pular .4s ease-out; }
+
+/* Conferência do pedido e fim do dia */
+.conferencia { display: flex; flex-direction: column; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.conferencia li { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; padding: 9px 12px; border: 2px solid #8fcca5; border-radius: 14px; background: #edf9f1; font-weight: 700; line-height: 1.3; animation: chegar .35s ease-out both; }
+.conferencia .errado { border-color: #e29a8c; background: #fff0ec; }
+.conferencia .sinal { font-size: 1.15rem; font-weight: 900; color: #1d7a43; }
+.conferencia .errado .sinal { color: #a62a10; }
+.conferencia .bonus { border-color: #e8bd4a; background: #fff8dc; }
+.conferencia .bonus .sinal { color: #8a5a00; }
+.ganho { display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 1.6rem; animation: pular .6s .5s ease-out both; }
+.ganho .moeda, .numeros .moeda { width: 30px; height: 30px; }
+#entrega[data-completo="false"] #titulo-entrega { color: #8a3a10; }
+
+.fim-dia { display: flex; justify-content: center; align-items: center; gap: clamp(18px, 5vw, 60px); padding: clamp(16px, 3vw, 34px); }
+.brenda-fim { height: 440px; animation: chegar .45s ease-out; }
+.balanco { display: flex; flex-direction: column; gap: 14px; width: min(100%, 520px); text-align: center; }
+.balanco .conferencia { text-align: left; }
+/* Resultado da meta do Dia 2. O texto diz se foi atingida; a cor só reforça. */
+.resultado-meta { padding: 10px 14px; border: 3px solid #1d7a43; border-radius: 16px; background: #edf9f1; font-weight: 800; line-height: 1.3; }
+.resultado-meta[data-atingida="false"] { border-color: #a85d00; background: #fff4e0; }
+.numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; }
+.numeros div { display: flex; flex-direction: column; justify-content: space-between; gap: 4px; padding: 10px 6px; border: 3px solid var(--borda); border-radius: 16px; background: #fff; }
+.numeros dt { font-size: .78rem; font-weight: 700; color: var(--leve); line-height: 1.2; }
+.numeros dd { display: flex; justify-content: center; align-items: center; gap: 6px; margin: 0; font-size: 1.7rem; font-weight: 900; color: var(--rosa); }
+
+@media (max-width: 720px) {
+  .placar { width: calc(100% - 24px); padding: 5px 14px; font-size: .9rem; }
+  .cena-loja { min-height: 0; aspect-ratio: 1.3; }
+  .brenda-cena { left: 2%; height: 72%; }
+  .palco-pet { width: 60%; }
+  .balao { top: 6px; left: 6px; max-width: 74%; padding: 5px 10px; font-size: .78rem; }
+  .ficha { gap: 10px; padding: 14px; }
+  .ficha h3 { margin-top: 6px; }
+  .brenda-fim { display: none; }
+  .numeros dd { white-space: nowrap; font-size: 1.35rem; }
+}
+/* Celular deitado: a cena do balcão e da entrega fica mais baixa. */
+@media (max-height: 480px) {
+  .cena-loja { min-height: 300px; align-self: start; }
+  /* Balão mais largo e baixo para não cobrir o rosto da Brenda. */
+  .balao { max-width: 80%; padding-block: 5px; font-size: .85rem; }
+  .brenda-cena { height: 74%; }
+  .brenda-fim { height: 300px; }
+  #banho[data-tela="acessorios"] .medidor:has(.pedido-cena:not([hidden])) { padding-block: 6px; gap: 3px; }
+  #banho[data-tela="acessorios"] .painel-banho:has(.pedido-cena:not([hidden])) .area { height: 170px; flex: 0 0 auto; }
+}
+
+/* Seleção de cachorrinho */
+.selecao { display: flex; flex-direction: column; gap: 18px; padding: clamp(14px, 3vw, 30px); }
+.selecao h2 { font: 700 clamp(1.45rem, 3vw, 2.1rem)/1.15 Georgia, serif; text-align: center; }
+.lista-pets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: min(100%, 760px); margin-inline: auto; }
+.opcao-pet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px 6px;
+  border: 3px solid var(--borda);
+  border-radius: 20px;
+  color: var(--texto);
+  background: #fff;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.opcao-pet img { width: 100%; height: clamp(90px, 20vh, 170px); object-fit: contain; pointer-events: none; }
+.opcao-pet img.fundo-branco { mix-blend-mode: multiply; }
+.opcao-pet:hover { border-color: var(--rosa); background: #fff0f6; }
+.selecao .voltar { align-self: center; }
+@media (max-width: 520px) {
+  .lista-pets { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .selecao { gap: 10px; }
+  .opcao-pet { padding: 6px 4px; font-size: .9rem; }
+  .opcao-pet img { height: clamp(80px, 15vh, 140px); }
+}
+
+/* lâmina e botão da máquina */
+.esponja.maquina::before { left: 0; right: 0; top: -11px; height: 10px; background: repeating-linear-gradient(to right, #5d6773 0 2px, transparent 2px 4px) top / 100% 5px no-repeat, linear-gradient(#cfd6de, #98a2ae) bottom / 100% 5px no-repeat; }
+.esponja.maquina::after { width: 6px; height: 11px; left: 8px; top: 10px; border-radius: 4px; background: #ffe2ed; }
+
+/* ===== Banho e secagem com ferramentas ===== */
+.area.com-ferramentas { cursor: pointer; -webkit-touch-callout: none; }
+.area.com-ferramentas.usando { cursor: grabbing; }
+.area.com-ferramentas[data-selecionada=""] { cursor: default; }
+.area:focus-visible { outline: 3px solid #7737b1; outline-offset: -4px; }
+
+/* Guias: mostram as regiões que ainda faltam. Não recebem toque; quem age é a ferramenta. */
+.guia { position: absolute; translate: -50% -50%; min-width: 44px; min-height: 44px; border: 2px dashed #962253; border-radius: 50%; box-shadow: 0 0 0 2px #fff9; }
+.guia-gota { border-color: #1769a0; }
+.guia.ativa { border-style: solid; border-width: 3px; box-shadow: 0 0 0 3px #fff, 0 0 14px 5px #ffcc24; }
+.guia.pronta { border-color: transparent; box-shadow: none; }
+
+/* Espuma: um montinho por ponto da região. Tamanho e transparência vêm do progresso do ponto. */
+.bolha {
+  position: absolute;
+  width: 82%;
+  height: 82%;
+  translate: -50% -50%;
+  opacity: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 32%, #fff 0 15%, #eaf8ff 17% 22%, #a9d8ee 23%, transparent 25%),
+    radial-gradient(circle at 70% 36%, #fff 0 17%, #eaf8ff 19% 23%, #a9d8ee 24%, transparent 26%),
+    radial-gradient(circle at 50% 68%, #fff 0 20%, #eaf8ff 22% 27%, #a9d8ee 28%, transparent 30%),
+    radial-gradient(circle, #fffffff5 0 44%, #f3fbffd0 56%, transparent 70%);
+  filter: drop-shadow(0 2px 3px #3b7f9c66);
+}
+
+/* Pelo molhado: uma mancha azulada com uma gota por cima. Some conforme o vento passa. */
+.umido { position: absolute; translate: -50% -50%; border-radius: 50%; background: radial-gradient(closest-side, #1f6f9e45, #1f6f9e1f 62%, transparent); }
+.guia .umido { width: 72%; height: 72%; }
+.umido::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  translate: -50% -40%;
+  rotate: -45deg;
+  border: 1px solid #1769a0;
+  border-radius: 50%;
+  border-top-right-radius: 0;
+  background: radial-gradient(circle at 40% 65%, #fff 8%, #8fd6fa 30%, #2597d4);
+}
+#molhado { position: absolute; inset: 0; pointer-events: none; }
+#molhado .umido { animation: revelar .5s ease-out; }
+#molhado .umido::before { width: 14px; height: 14px; }
+
+/* Alcance: o círculo mostra onde a ferramenta age; fica cheio quando está fazendo efeito. */
+.alcance { position: absolute; translate: -50% -50%; border: 2px dashed #754459aa; border-radius: 50%; pointer-events: none; z-index: 1; }
+.alcance.agindo { border-style: solid; border-width: 3px; border-color: #d62a6c; background: #ff7fb022; }
+.alcance.agindo[data-modo="chuveiro"] { border-color: #1579c4; background: #5fc4ff38; }
+.alcance.agindo[data-modo="secador"] { border-color: #c9660a; background: #ffc35a30; }
+
+/* Jato de água e linhas de vento: começam na ferramenta e apontam para o alcance. */
+.jato { position: absolute; height: 34px; margin-top: -17px; transform-origin: 0 50%; pointer-events: none; z-index: 1; }
+.jato.agua {
+  z-index: 3;
+  clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 80%);
+  background:
+    repeating-linear-gradient(90deg, #fff 0 4px, transparent 4px 13px),
+    repeating-linear-gradient(0deg, #2597d4 0 2px, #8fd6fab0 2px 4px, transparent 4px 7px);
+  animation: escorrer .22s linear infinite;
+}
+.jato.vento {
+  background:
+    repeating-linear-gradient(90deg, #d62a6c 0 15px, transparent 15px 24px) 0 5px / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, #c9660a 0 11px, transparent 11px 24px) 7px 16px / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, #d62a6c 0 15px, transparent 15px 24px) 3px 27px / 100% 3px no-repeat;
+  animation: ventar .3s linear infinite;
+}
+@keyframes escorrer { to { background-position: 13px 0, 0 0; } }
+@keyframes ventar { to { background-position: 24px 5px, 31px 16px, 27px 27px; } }
+
+/* A ferramenta na mão, centrada no ponto em que está. */
+.esponja.centrada { margin: -14px 0 0 -19px; }
+/* Chuveirinho: a imagem é posicionada pelo centro dos furos (22,44% e 31,76%), de onde sai o jato.
+   As margens são essas porcentagens de 80px; o giro e o espelho acontecem em torno desse ponto. */
+.esponja.chuveiro { width: 80px; height: 80px; margin: -25.41px 0 0 -17.95px; transform-origin: 22.44% 31.76%; rotate: 0deg; border: 0; border-radius: 0; background: url("assets/chuveirinho.png") center / contain no-repeat; filter: drop-shadow(0 3px 4px #421b3150); }
+.esponja.secador.centrada { margin: -14px 0 0 -20px; }
+
+/* Suporte de ferramentas */
+.suporte { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 9px 10px 12px; border-top: 1px solid var(--borda); background: #fff4f8; }
+.instrucao { width: 100%; text-align: center; line-height: 1.3; }
+.instrucao strong { display: block; color: var(--rosa); font-size: 1.1rem; }
+.instrucao span { color: var(--leve); font-size: .82rem; }
+.pegar { display: flex; align-items: center; justify-content: center; gap: 9px; flex: 1 1 0; max-width: 220px; min-height: 52px; padding: 6px 10px; border: 3px solid var(--borda); border-bottom-width: 6px; border-radius: 16px; color: var(--texto); background: #fff; font-size: .92rem; font-weight: 800; }
+.pegar[aria-pressed="true"] { border-color: var(--rosa); background: #ffe8f1; translate: 0 2px; border-bottom-width: 4px; }
+.pegar[aria-pressed="true"]::after { content: "✓"; color: var(--rosa); }
+.pegar:disabled { color: #8d6b79; background: #f6eef1; cursor: not-allowed; }
+.pegar:disabled .icone, .pegar:disabled .icone-foto { filter: grayscale(1); opacity: .5; }
+.suporte.chamando .pegar:not(:disabled) { animation: chamar .6s ease 2; }
+@keyframes chamar { 50% { scale: 1.07; border-color: var(--rosa); box-shadow: 0 0 12px #d62a6c80; } }
+.icone { position: relative; display: block; flex-shrink: 0; width: 28px; height: 22px; }
+.icone-esponja { border-radius: 7px; border-bottom: 5px solid #eea43a; background: radial-gradient(circle, #e39a28 18%, transparent 22%) 0 0 / 7px 7px, #ffdc65; }
+.icone-foto { flex-shrink: 0; width: 40px; height: 40px; margin: -6px -2px; object-fit: contain; pointer-events: none; }
+.icone-secador { height: 18px; margin-bottom: 5px; border-radius: 50% 40% 40% 50%; background: var(--rosa); }
+.icone-secador::before { content: ""; position: absolute; left: -6px; top: 3px; width: 7px; height: 11px; border-radius: 2px; background: #84113d; }
+.icone-secador::after { content: ""; position: absolute; right: 4px; top: 13px; width: 7px; height: 12px; border-radius: 2px 2px 5px 5px; background: #84113d; }
+
+/* Telas estreitas: botões menores. Telas baixas: a cena encolhe para o suporte caber junto. */
+@media (max-width: 360px) {
+  .pegar { gap: 6px; padding-inline: 6px; font-size: .85rem; }
+}
+@media (max-height: 480px) {
+  .painel-banho .area.com-ferramentas { height: 188px; min-height: 0; flex: 0 0 auto; }
+  #banho[data-fase] .medidor { padding-block: 5px; gap: 3px 16px; }
+  #banho[data-fase] .medidor h2 { font-size: 1.15rem; }
+  .suporte { gap: 5px; padding: 4px 8px 8px; }
+  .instrucao strong { display: inline; font-size: .95rem; }
+  .instrucao span { font-size: .75rem; }
+  .pegar { min-height: 44px; padding-block: 3px; }
+}
